@@ -1,6 +1,9 @@
 ﻿using ClosedXML.Excel;
+using excel_api_test.Data;
 using excel_api_test.Models;
 using excel_api_test.Services;
+using Microsoft.EntityFrameworkCore.SqlServer;
+using Microsoft.EntityFrameworkCore;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace excel_api_test
 {
@@ -15,6 +18,10 @@ namespace excel_api_test
             builder.Services.AddSingleton<ExcelService>();
             // Add services to the container.
             builder.Services.AddAuthorization();
+            builder.Services.AddDbContext<AppDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+            });
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
